@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULTIVERSE CHATBOT | The Multiverse Gateway</title>
+    <style>
+        :root {
+            --void: #050510;
+            --fire: #ff3c00;
+            --water: #00a8ff;
+            --earth: #a5ff00;
+            --air: #f0f0ff;
+            --glow: 0 0 15px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--void);
+            overflow: hidden;
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* === ELEMENTAL ORB === */
+        .orb {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            position: relative;
+            animation: 
+                breathe 8s ease-in-out infinite,
+                hue-rotate 24s linear infinite;
+            box-shadow: 
+                var(--glow) var(--fire),
+                var(--glow) var(--water),
+                var(--glow) var(--earth),
+                inset 0 0 60px #000;
+            cursor: pointer;
+        }
+
+        .orb::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--fire), var(--water), var(--earth), var(--fire)
+            );
+            mask: radial-gradient(transparent 60%, black 80%);
+            animation: spin 16s linear infinite;
+        }
+
+        .orb::after {
+            content: "MULTIVERSE";
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: var(--air);
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px;
+        }
+
+        /* === ELEMENTAL PARTICLES === */
+        .particles {
+            position: fixed;
+            inset: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: drift linear infinite;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 30px -10px var(--fire); }
+            50% { transform: scale(1.1); box-shadow: 0 0 60px 10px var(--water); }
+        }
+
+        @keyframes hue-rotate {
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate(var(--tx, 200px), var(--ty, -300px)) scale(1.5); opacity: 0; }
+        }
+
+        /* === ENTER PORTAL === */
+        .enter {
+            position: fixed;
+            bottom: 20%;
+            padding: 1rem 3rem;
+            background: linear-gradient(90deg, var(--fire), var(--water));
+            color: var(--void);
+            border: none;
+            border-radius: 100px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: appear 2s 3s forwards;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .enter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 30px var(--earth);
+            letter-spacing: 4px;
+        }
+
+        @keyframes appear {
+            100% { opacity: 1; }
+        }
+
+        /* === ELEMENTAL TRAILS === */
+        .trail {
+            position: fixed;
+            width: 300vw;
+            height: 300vh;
+            background: 
+                radial-gradient(circle at center, var(--fire) 0%, transparent 70%),
+                radial-gradient(circle at 30% 70%, var(--water) 0%, transparent 70%),
+                radial-gradient(circle at 70% 30%, var(--earth) 0%, transparent 70%);
+            opacity: 0.03;
+            animation: trails 40s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes trails {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="trail"></div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <div class="orb" id="orb"></div>
+    
+    <button class="enter" id="enter">Enter Portal</button>
+
+    <script>
+        // Create elemental particles
+        const particles = document.getElementById('particles');
+        const elements = ['--fire', '--water', '--earth'];
+        
+        for (let i = 0; i < 60; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.cssText = `
+                --tx: ${Math.random() * 400 - 200}px;
+                --ty: ${Math.random() * 400 - 200}px;
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                width: ${Math.random() * 8 + 2}px;
+                height: ${Math.random() * 8 + 2}px;
+                background: var(${elements[i%3]});
+                animation-duration: ${Math.random() * 20 + 10}s;
+                animation-delay: ${Math.random() * 5}s;
+            `;
+            particles.appendChild(p);
+        }
+
+        // Orb interaction
+        const orb = document.getElementById('orb');
+        orb.addEventListener('click', () => {
+            orb.style.animation = 'none';
+            orb.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                orb.style.animation = 'breathe 8s ease-in-out infinite, hue-rotate 24s linear infinite';
+            }, 500);
+        });
+
+        // Portal entry
+        document.getElementById('enter').addEventListener('click', () => {
+            const rift = document.createElement('div');
+            rift.style.cssText = `
+                position: fixed;
+                inset: 0;
+                background: radial-gradient(circle, var(--water), var(--void));
+                z-index: 1000;
+                opacity: 0;
+                animation: rift 1.5s forwards;
+            `;
+            document.body.appendChild(rift);
+            
+            setTimeout(() => {
+                window.location.href = 'ind.html';
+            }, 1500);
+        });
+
+        // Add rift animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rift {
+                0% { transform: scale(0.1); opacity: 0; }
+                50% { opacity: 1; filter: blur(10px); }
+                100% { transform: scale(1.5); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

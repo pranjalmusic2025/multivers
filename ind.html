@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse Career Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #1e1e2d;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --card-border: rgba(255, 255, 255, 0.2);
+            --text: #ffffff;
+            --text-secondary: #b4b8cc;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: rgba(30, 30, 45, 0.8);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: rgba(67, 97, 238, 0.2);
+            border: 1px solid var(--primary);
+            color: var(--text);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(67, 97, 238, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .main-content {
+            display: flex;
+            gap: 20px;
+            height: 80vh;
+        }
+
+        .help-panel {
+            width: 300px;
+            background: rgba(30, 30, 45, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .help-panel h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .help-section {
+            margin-bottom: 25px;
+        }
+
+        .help-section h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .help-section ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .help-section li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .help-section li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+            top: -5px;
+        }
+
+        .suggested-questions {
+            background: rgba(30, 30, 45, 0.5);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid var(--primary);
+        }
+
+        .question-chip {
+            display: inline-block;
+            background: rgba(67, 97, 238, 0.2);
+            color: var(--text);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--primary);
+        }
+
+        .question-chip:hover {
+            background: rgba(67, 97, 238, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(30, 30, 45, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .trade-selector {
+            padding: 15px 25px;
+            background: rgba(30, 30, 45, 0.9);
+            border-bottom: 1px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .trade-selector label {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .trade-select {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(30, 30, 45, 0.8);
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .trade-select:focus {
+            border-color: var(--accent);
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="rgba(30,30,45,0.5)"/><path d="M0 50 L100 50" stroke="rgba(67,97,238,0.1)" stroke-width="1"/><path d="M50 0 L50 100" stroke="rgba(67,97,238,0.1)" stroke-width="1"/></svg>');
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            line-height: 1.6;
+            animation: fadeIn 0.3s ease-out;
+            position: relative;
+            word-wrap: break-word;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot-message {
+            background: rgba(30, 30, 45, 0.9);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            border: 1px solid var(--primary);
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .bot-message .message-header {
+            color: var(--primary);
+        }
+
+        .user-message .message-header {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .message-content {
+            line-height: 1.6;
+        }
+
+        .message-content p {
+            margin-bottom: 10px;
+        }
+
+        .message-content ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .message-content li {
+            margin-bottom: 8px;
+        }
+
+        .resource-card {
+            background: rgba(30, 30, 45, 0.7);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .resource-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resource-link {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+
+        .resource-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .input-container {
+            padding: 15px 25px;
+            background: rgba(30, 30, 45, 0.9);
+            border-top: 1px solid var(--primary);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+            background: rgba(30, 30, 45, 0.8);
+            color: var(--text);
+        }
+
+        .user-input:focus {
+            border-color: var(--accent);
+        }
+
+        .user-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .send-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .suggestion {
+            background: rgba(67, 97, 238, 0.2);
+            color: var(--text);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .suggestion:hover {
+            background: rgba(67, 97, 238, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .typing-indicator {
+            display: flex;
+            padding: 15px;
+            gap: 8px;
+            align-self: flex-start;
+            background: rgba(30, 30, 45, 0.9);
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .typing-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingAnimation {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-objects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-object {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(2px);
+            animation: float 25s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 150px) rotate(90deg); }
+            50% { transform: translate(200px, 50px) rotate(180deg); }
+            75% { transform: translate(50px, 200px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .help-toggle {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 1100px) {
+            .main-content {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .help-panel {
+                width: 100%;
+                max-height: 300px;
+            }
+            
+            .chat-container {
+                height: 70vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .help-toggle {
+                display: flex;
+            }
+            
+            .help-panel {
+                position: fixed;
+                top: 80px;
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+                z-index: 100;
+                transform: translateX(-150%);
+                transition: transform 0.4s ease;
+            }
+            
+            .help-panel.active {
+                transform: translateX(0);
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background objects -->
+    <div class="floating-objects" id="floatingObjects"></div>
+    
+    <!-- Help toggle for mobile -->
+    <div class="help-toggle" id="helpToggle">
+        <i class="fas fa-question"></i>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Multiverse Career Assistant</h1>
+            </div>
+            <div class="nav">
+                <button class="nav-btn">
+                    <i class="fas fa-book"></i> Resources🔐
+                </button>
+                <button class="nav-btn">
+                    <i class="fas fa-download"></i> Download🔐
+                </button>
+                <button class="nav-btn">
+                    <i class="fas fa-user-graduate"></i> My Profile🔐
+                </button>
+                <button class="nav-btn">
+                    <i class="fas fa-chalkboard-teacher"></i> Courses🔐
+                </button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="help-panel" id="helpPanel">
+                <h2><i class="fas fa-life-ring"></i> Help & Guidance</h2>
+                
+                <div class="help-section">
+                    <h3><i class="fas fa-graduation-cap"></i> How to Use This Assistant</h3>
+                    <ul>
+                        <li>Select a trade from the dropdown menu to focus on specific vocational courses</li>
+                        <li>Ask questions about curriculum, resources, or career opportunities</li>
+                        <li>Use natural language - the assistant understands context and trade-specific terminology</li>
+                        <li>Click suggested questions for quick access to common queries</li>
+                        <li>Access learning materials directly through the provided resource links</li>
+                    </ul>
+                </div>
+                
+                <div class="help-section">
+                    <h3><i class="fas fa-lightbulb"></i> What You Can Ask</h3>
+                    <ul>
+                        <li>Trade details: "What is the duration for Electrician trade?"</li>
+                        <li>Curriculum information: "Explain the curriculum for Fitter"</li>
+                        <li>Learning resources: "Show me study material for Welder"</li>
+                        <li>Certification: "What is the NSQF level for Plumber?"</li>
+                        <li>Career guidance: "Job opportunities after Electronics Mechanic course"</li>
+                        <li>Assessment: "Where can I find mock tests for Carpenter?"</li>
+                    </ul>
+                </div>
+                
+                <div class="help-section">
+                    <h3><i class="fas fa-bolt"></i> Quick Access Resources</h3>
+                    <ul>
+                        <li><strong>Official Portal:</strong> bharatskills.gov.in</li>
+                        <li><strong>Curriculum Documents:</strong> Detailed course PDFs</li>
+                        <li><strong>Learning Materials:</strong> Study resources for all trades</li>
+                        <li><strong>Video Library:</strong> Tutorials and practical demonstrations</li>
+                        <li><strong>Assessment Portal:</strong> Mock tests and question banks</li>
+                        <li><strong>Career Services:</strong> Placement assistance and job opportunities</li>
+                    </ul>
+                </div>
+                
+                <div class="suggested-questions">
+                    <h3><i class="fas fa-comment-dots"></i> Suggested Questions</h3>
+                    <div>
+                        <div class="question-chip">What is the duration for Electrician trade?</div>
+                        <div class="question-chip">Show me study material for Fitter</div>
+                        <div class="question-chip">Where can I find mock tests?</div>
+                        <div class="question-chip">What is the NSQF level for Welder?</div>
+                        <div class="question-chip">Explain the curriculum for Plumber</div>
+                        <div class="question-chip">Video resources for Carpenter</div>
+                        <div class="question-chip">Job opportunities after this course</div>
+                        <div class="question-chip">Download course syllabus</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-container">
+                <div class="trade-selector">
+                    <label for="tradeSelect"><i class="fas fa-tools"></i> Select Trade:</label>
+                    <select id="tradeSelect" class="trade-select">
+                        <option value="">Choose a trade to begin...</option>
+                        <option value="Electrician">Electrician</option>
+                        <option value="Fitter">Fitter</option>
+                        <option value="Welder">Welder</option>
+                        <option value="Plumber">Plumber</option>
+                        <option value="Carpenter">Carpenter</option>
+                        <option value="Mechanic">Mechanic (Motor Vehicle)</option>
+                        <option value="Electronics">Electronics Mechanic</option>
+                        <option value="IT">IT & Electronics</option>
+                        <option value="Refrigeration">Refrigeration & AC</option>
+                    </select>
+                </div>
+                
+                <div class="chat-box" id="chatBox">
+                    <div class="bot-message">
+                        <div class="message-header">
+                            <i class="fas fa-robot"></i> Career Assistant
+                        </div>
+                        <div class="message-content">
+                            <p>Welcome to the BharatSkills CTS Career Assistant! 🎓</p>
+                            <p>I'm here to help you navigate vocational training opportunities across various trades. Here's what I can assist with:</p>
+                            <ul>
+                                <li>Providing detailed information on CTS trades and curriculum</li>
+                                <li>Directing you to study materials and learning resources</li>
+                                <li>Guiding you through certification processes</li>
+                                <li>Sharing career opportunities and job placement information</li>
+                                <li>Answering questions about training duration and NSQF levels</li>
+                            </ul>
+                            <p>To get started, please select a trade from the dropdown menu above.</p>
+                            <div class="suggestions">
+                                <div class="suggestion" onclick="quickQuestion('What trades are available?')">
+                                    <i class="fas fa-list"></i> Available Trades
+                                </div>
+                                <div class="suggestion" onclick="quickQuestion('How do I enroll?')">
+                                    <i class="fas fa-user-plus"></i> Enrollment Process
+                                </div>
+                                <div class="suggestion" onclick="quickQuestion('What is NSQF?')">
+                                    <i class="fas fa-certificate"></i> About NSQF
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-container">
+                    <input type="text" id="userInput" class="user-input" placeholder="Ask about CTS trades, resources, or career opportunities..." autocomplete="off">
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced BharatSkills CTS data
+        const bharatSkillsData = {
+            trades: [
+                {
+                    name: "Electrician",
+                    nsqf_level: 4,
+                    duration: "2 years",
+                    description: "Electricians install, maintain, and repair electrical power, communications, lighting, and control systems in homes, businesses, and factories.",
+                    curriculum: "Covers electrical wiring, safety practices, motor maintenance, control systems, renewable energy technologies, and electrical code compliance.",
+                    resources: {
+                        study_material: "https://bharatskills.gov.in/CTS/Electrician/StudyMaterial",
+                        videos: [
+                            {title: "Basic Electrical Wiring", url: "https://www.youtube.com/watch?v=0_sBeM11coc"},
+                            {title: "Motor Maintenance Techniques", url: "https://www.youtube.com/watch?v=2JzZBPGz0Hc"},
+                            {title: "Control Systems Fundamentals", url: "https://www.youtube.com/watch?v=5yV0fO_WdF4"}
+                        ],
+                        question_bank: "https://bharatskills.gov.in/CTS/Electrician/QuestionBank",
+                        mock_test: "https://bharatskills.gov.in/CTS/Electrician/MockTest",
+                        curriculum_pdf: "https://bharatskills.gov.in/docs/Course_Curriculum_Electrician.pdf",
+                        employability_skills: "https://bharatskills.gov.in/CTS/EmployabilitySkills"
+                    },
+                    careers: "Residential electrician, industrial electrician, maintenance technician, electrical supervisor, renewable energy technician",
+                    job_prospects: "High demand in construction, manufacturing, and maintenance sectors with opportunities for advancement to supervisory roles"
+                },
+                {
+                    name: "Fitter",
+                    nsqf_level: 4,
+                    duration: "2 years",
+                    description: "Fitters assemble, install, maintain, and repair machinery and equipment using hand tools and machine tools.",
+                    curriculum: "Includes lathe operations, tool maintenance, assembly techniques, welding basics, precision measurement, mechanical drawing, and safety protocols.",
+                    resources: {
+                        study_material: "https://bharatskills.gov.in/CTS/Fitter/StudyMaterial",
+                        videos: [
+                            {title: "Lathe Operations Guide", url: "https://www.youtube.com/watch?v=CyTwv2y82-E"},
+                            {title: "Precision Measurement Techniques", url: "https://www.youtube.com/watch?v=5yV0fO_WdF4"},
+                            {title: "Assembly Best Practices", url: "https://www.youtube.com/watch?v=8XQqR8dSId8"}
+                        ],
+                        question_bank: "https://bharatskills.gov.in/CTS/Fitter/QuestionBank",
+                        mock_test: "https://bharatskills.gov.in/CTS/Fitter/MockTest",
+                        curriculum_pdf: "https://bharatskills.gov.in/docs/Course_Curriculum_Fitter.pdf",
+                        employability_skills: "https://bharatskills.gov.in/CTS/EmployabilitySkills"
+                    },
+                    careers: "Mechanical fitter, maintenance fitter, pipe fitter, machine assembler, quality control inspector",
+                    job_prospects: "Strong demand in manufacturing, automotive, and industrial maintenance sectors with opportunities for specialization"
+                },
+                {
+                    name: "Welder",
+                    nsqf_level: 3,
+                    duration: "1 year",
+                    description: "Welders join metal parts using various welding techniques and ensure structures and components are strong and durable.",
+                    curriculum: "Covers welding techniques (ARC, MIG, TIG), safety protocols, material handling, blueprint reading, quality control, and metallurgy basics.",
+                    resources: {
+                        study_material: "https://bharatskills.gov.in/CTS/Welder/StudyMaterial",
+                        videos: [
+                            {title: "ARC Welding Fundamentals", url: "https://www.youtube.com/watch?v=GqOGvw3e5YI"},
+                            {title: "MIG Welding Techniques", url: "https://www.youtube.com/watch?v=GxnoQK0jW0E"},
+                            {title: "TIG Welding Masterclass", url: "https://www.youtube.com/watch?v=8eZ6vzXeWbE"}
+                        ],
+                        question_bank: "https://bharatskills.gov.in/CTS/Welder/QuestionBank",
+                        mock_test: "https://bharatskills.gov.in/CTS/Welder/MockTest",
+                        curriculum_pdf: "https://bharatskills.gov.in/docs/Course_Curriculum_Welder.pdf",
+                        employability_skills: "https://bharatskills.gov.in/CTS/EmployabilitySkills"
+                    },
+                    careers: "Structural welder, pipe welder, underwater welder, welding inspector, fabrication specialist",
+                    job_prospects: "High demand in construction, shipbuilding, automotive, and manufacturing industries with opportunities for certified specialists"
+                },
+                {
+                    name: "Plumber",
+                    nsqf_level: 3,
+                    duration: "1 year",
+                    description: "Plumbers install and repair water supply lines, waste disposal systems, and related appliances and fixtures.",
+                    curriculum: "Includes pipe fitting, fixture installation, drainage systems, water supply systems, plumbing codes, gas fitting basics, and safety procedures.",
+                    resources: {
+                        study_material: "https://bharatskills.gov.in/CTS/Plumber/StudyMaterial",
+                        videos: [
+                            {title: "Residential Plumbing Systems", url: "https://www.youtube.com/watch?v=5Wxq2m3GkzE"},
+                            {title: "Pipe Fitting Techniques", url: "https://www.youtube.com/watch?v=7KdHxH5JQeM"},
+                            {title: "Drainage System Installation", url: "https://www.youtube.com/watch?v=9zV8Oe7Xf7Q"}
+                        ],
+                        question_bank: "https://bharatskills.gov.in/CTS/Plumber/QuestionBank",
+                        mock_test: "https://bharatskills.gov.in/CTS/Plumber/MockTest",
+                        curriculum_pdf: "https://bharatskills.gov.in/docs/Course_Curriculum_Plumber.pdf",
+                        employability_skills: "https://bharatskills.gov.in/CTS/EmployabilitySkills"
+                    },
+                    careers: "Residential plumber, commercial plumber, pipefitter, plumbing contractor, maintenance technician",
+                    job_prospects: "Consistent demand in construction and maintenance sectors with opportunities for entrepreneurship"
+                }
+            ],
+            forum: "https://bskillforum.bharatskills.gov.in",
+            portal: "https://bharatskills.gov.in",
+            enrollment: "https://bharatskills.gov.in/registration",
+            assessment: "https://bharatskills.gov.in/assessment"
+        };
+
+        // DOM Elements
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const tradeSelect = document.getElementById('tradeSelect');
+        const helpPanel = document.getElementById('helpPanel');
+        const helpToggle = document.getElementById('helpToggle');
+        const typingIndicator = document.createElement('div');
+        typingIndicator.className = 'typing-indicator';
+        typingIndicator.innerHTML = `
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        `;
+
+        // Initialize chat
+        function initChat() {
+            // Create floating background objects
+            createFloatingObjects();
+            
+            // Add event listeners
+            sendBtn.addEventListener('click', sendMessage);
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+            
+            helpToggle.addEventListener('click', () => {
+                helpPanel.classList.toggle('active');
+            });
+            
+            // Add event listeners to question chips
+            document.querySelectorAll('.question-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    userInput.value = chip.textContent;
+                    sendMessage();
+                });
+            });
+        }
+
+        // Create floating background objects
+        function createFloatingObjects() {
+            const container = document.getElementById('floatingObjects');
+            const colors = ['#4361ee', '#3a0ca3', '#f72585', '#4cc9f0', '#7209b7', '#3f37c9'];
+            
+            for (let i = 0; i < 25; i++) {
+                const obj = document.createElement('div');
+                obj.className = 'floating-object';
+                
+                // Random properties
+                const size = Math.random() * 150 + 50;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 25 + Math.random() * 40;
+                
+                obj.style.width = `${size}px`;
+                obj.style.height = `${size}px`;
+                obj.style.background = color;
+                obj.style.left = `${left}%`;
+                obj.style.top = `${top}%`;
+                obj.style.animationDelay = `${delay}s`;
+                obj.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(obj);
+            }
+        }
+
+        // Display message in chat
+        function displayMessage(sender, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            messageDiv.innerHTML = `
+                <div class="message-header">
+                    <i class="fas ${sender === 'bot' ? 'fa-robot' : 'fa-user'}"></i> 
+                    ${sender === 'bot' ? 'Career Assistant' : 'You'}
+                </div>
+                <div class="message-content">${content}</div>
+            `;
+            
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Process user query
+        function processQuery(query, trade) {
+            query = query.toLowerCase();
+            
+            // General questions
+            if (!trade || query.includes("trades") || query.includes("available")) {
+                return `
+                    <p><b>Available CTS Trades:</b></p>
+                    <ul>
+                        ${bharatSkillsData.trades.map(t => `<li><b>${t.name}</b> - NSQF Level ${t.nsqf_level} (${t.duration})</li>`).join('')}
+                    </ul>
+                    <p>Select a trade from the dropdown menu to get specific information.</p>
+                `;
+            }
+            
+            if (query.includes("enroll") || query.includes("join") || query.includes("register")) {
+                return `
+                    <p><b>Enrollment Process:</b></p>
+                    <ol>
+                        <li>Visit the official BharatSkills portal</li>
+                        <li>Complete the registration form</li>
+                        <li>Select your preferred trade and center</li>
+                        <li>Submit required documents</li>
+                        <li>Complete the admission process</li>
+                    </ol>
+                    <div class="resource-card">
+                        <div class="resource-title"><i class="fas fa-user-plus"></i> Enrollment Portal</div>
+                        <p>Begin your enrollment process through the official portal</p>
+                        <a href="${bharatSkillsData.enrollment}" class="resource-link" target="_blank">Enroll Now</a>
+                    </div>
+                `;
+            }
+            
+            if (query.includes("nsqf")) {
+                return `
+                    <p><b>NSQF (National Skill Qualification Framework):</b></p>
+                    <p>The NSQF is a competency-based framework that organizes qualifications according to levels of knowledge, skills, and aptitude.</p>
+                    <ul>
+                        <li>Level 1-4: Semi-skilled and skilled workers</li>
+                        <li>Level 5-8: Supervisory and middle management</li>
+                        <li>Level 9-10: Senior management and specialists</li>
+                    </ul>
+                    <p>CTS courses range from NSQF Level 3 to Level 7, providing recognized qualifications for various vocational roles.</p>
+                `;
+            }
+            
+            // Find trade data
+            const tradeData = bharatSkillsData.trades.find(t => t.name.toLowerCase() === trade.toLowerCase());
+            if (!tradeData) return "Please select a valid trade from the dropdown menu.";
+            
+            const resources = tradeData.resources;
+            
+            // Trade-specific questions
+            if (query.includes("duration") || query.includes("how long")) {
+                return `The <b>${tradeData.name}</b> trade has a duration of <b>${tradeData.duration}</b>. This includes both theoretical learning and practical training.`;
+            }
+            else if (query.includes("nsqf") || query.includes("level")) {
+                return `The <b>${tradeData.name}</b> trade is certified at <b>NSQF Level ${tradeData.nsqf_level}</b>. This qualification is recognized nationwide and aligns with industry standards.`;
+            }
+            else if (query.includes("curriculum") || query.includes("syllabus") || query.includes("content")) {
+                return `
+                    <p>The curriculum for <b>${tradeData.name}</b> includes:</p>
+                    <p>${tradeData.curriculum}</p>
+                    <div class="resource-card">
+                        <div class="resource-title"><i class="fas fa-file-pdf"></i> Complete Curriculum</div>
+                        <p>Download the detailed syllabus and curriculum for ${tradeData.name}.</p>
+                        <a href="${resources.curriculum_pdf}" class="resource-link" target="_blank">Download Curriculum PDF</a>
+                    </div>
+                `;
+            }
+            else if (query.includes("video") || query.includes("tutorial") || query.includes("watch")) {
+                return `
+                    <p>Video resources for <b>${tradeData.name}</b>:</p>
+                    <div class="resource-card">
+                        <div class="resource-title"><i class="fab fa-youtube"></i> Video Tutorials</div>
+                        <ul>
+                            ${resources.videos.map(v => `<li><a href="${v.url}" target="_blank">${v.title}</a></li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            else if (query.includes("study") || query.includes("material") || query.includes("resource") || query.includes("book")) {
+                return `
+                    <p>Study materials for <b>${tradeData.name}</b>:</p>
+                    <div class="resource-card">
+                        <div class="resource-title"><i class="fas fa-book"></i> Learning Resources</div>
+                        <p>Access comprehensive study materials including textbooks, guides, and reference documents.</p>
+                        <a href="${resources.study_material}" class="resource-link" target="_blank">Access Study Materials</a>
+                    </div>
+                `;
+            }
+            else if (query.includes("mock") || query.includes("test") || query.includes("exam") || query.includes("question")) {
+                return `
+                    <p>Assessment resources for <b>${tradeData.name}</b>:</p>
+                    <div class="resource-card">
+                        <div class="resource-title"><i class="fas fa-file-alt"></i> Question Bank</div>
+                        <p>Practice with hundreds of questions covering all aspects of ${tradeData.name}.</p>
+                        <a href="${resources.question_bank}" class="resource-link" target="_blank">Access Question Bank</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-title"><i class="fas fa-clipboard-list"></i> Mock Tests</div>
+                        <p>Simulate the actual certification exam with our timed mock tests.</p>
+                        <a href="${resources.mock_test}" class="resource-link" target="_blank">Take Mock Test</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-title"><i class="fas fa-tasks"></i> Assessment Portal</div>
+                        <p>Access the official assessment portal for certification exams</p>
+                        <a href="${bharatSkillsData.assessment}" class="resource-link" target="_blank">Visit Assessment Portal</a>
+                    </div>
+                `;
+            }
+            else if (query.includes("career") || query.includes("job") || query.includes("opportunity") || query.includes("placement")) {
+                return `
+                    <p>Career opportunities after completing <b>${tradeData.name}</b>:</p>
+                    <p><b>Potential Roles:</b> ${tradeData.careers}</p>
+                    <p><b>Job Prospects:</b> ${tradeData.job_prospects}</p>
+                    <div class="resource-card">
+                        <div class="resource-title"><i class="fas fa-briefcase"></i> Job Placement Assistance</div>
+                        <p>Register for our placement assistance program to connect with employers.</p>
+                        <a href="${bharatSkillsData.portal}/placement" class="resource-link" target="_blank">Explore Job Opportunities</a>
+                    </div>
+                `;
+            }
+            else if (query.includes("what") && query.includes("is")) {
+                return `<p><b>${tradeData.name} Trade:</b> ${tradeData.description}</p>`;
+            }
+            else {
+                return `
+                    <p>I can help you with various aspects of the <b>${tradeData.name}</b> trade. Here are some suggestions:</p>
+                    <ul>
+                        <li>What is the curriculum for ${tradeData.name}?</li>
+                        <li>Show me video resources for ${tradeData.name}</li>
+                        <li>Where can I find mock tests for ${tradeData.name}?</li>
+                        <li>What career opportunities are available after ${tradeData.name}?</li>
+                        <li>Download study material for ${tradeData.name}</li>
+                    </ul>
+                    <div class="suggestions">
+                        <div class="suggestion" onclick="quickQuestion('curriculum for ${tradeData.name}')">
+                            <i class="fas fa-book"></i> Curriculum
+                        </div>
+                        <div class="suggestion" onclick="quickQuestion('videos for ${tradeData.name}')">
+                            <i class="fas fa-video"></i> Videos
+                        </div>
+                        <div class="suggestion" onclick="quickQuestion('career in ${tradeData.name}')">
+                            <i class="fas fa-briefcase"></i> Careers
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Send message function
+        function sendMessage() {
+            const query = userInput.value.trim();
+            const trade = tradeSelect.value;
+            
+            if (!query) return;
+            
+            // Display user message
+            displayMessage('user', query);
+            userInput.value = '';
+            
+            // Show typing indicator
+            chatBox.appendChild(typingIndicator);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            // Simulate processing delay
+            setTimeout(() => {
+                // Remove typing indicator
+                if (chatBox.contains(typingIndicator)) {
+                    chatBox.removeChild(typingIndicator);
+                }
+                
+                // Get bot response
+                const botResponse = processQuery(query, trade);
+                displayMessage('bot', botResponse);
+            }, 1500);
+        }
+
+        // Quick question function
+        function quickQuestion(question) {
+            userInput.value = question;
+            sendMessage();
+        }
+
+        // Initialize the chat when page loads
+        window.onload = initChat;
+    </script>
+</body>
+</html>
